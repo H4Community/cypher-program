@@ -253,22 +253,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Interactive 12-Moves Practice Checklist
+     4. Interactive 10-Move Practice Checklist
      ------------------------------------------------------------------------ */
   const moveCheckboxes = Array.from(document.querySelectorAll("#moves-checklist input[type='checkbox']"));
+  const validMoveNames = new Set(moveCheckboxes.map((cb) => cb.getAttribute("data-move")));
   const progressText = document.getElementById("moves-progress-text");
   const progressBar = document.getElementById("moves-progress-bar");
   const movesResetBtn = document.getElementById("moves-reset");
 
   function updateMovesProgress() {
     const total = moveCheckboxes.length;
-    const learned = moveCheckboxes.filter((cb) => cb.checked).length;
-    if (progressText) progressText.textContent = `${learned} / ${total} learned`;
-    if (progressBar) progressBar.style.inlineSize = `${Math.round((learned / total) * 100)}%`;
+    const checked = moveCheckboxes.filter((cb) => cb.checked).length;
+    if (progressText) progressText.textContent = `${checked} / ${total} checked`;
+    if (progressBar) progressBar.style.inlineSize = total ? `${Math.round((checked / total) * 100)}%` : "0%";
   }
 
   function saveMoves() {
-    const checkedMoves = moveCheckboxes.filter((cb) => cb.checked).map((cb) => cb.getAttribute("data-move"));
+    const checkedMoves = moveCheckboxes
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.getAttribute("data-move"))
+      .filter((name) => validMoveNames.has(name));
     try {
       localStorage.setItem(STORAGE_MOVES, JSON.stringify(checkedMoves));
     } catch (_) {}
@@ -279,11 +283,16 @@
     try {
       const raw = localStorage.getItem(STORAGE_MOVES);
       if (raw) {
-        const saved = JSON.parse(raw);
-        if (Array.isArray(saved)) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          // Filter out any legacy/stale move names from previous lists
+          const filtered = parsed.filter((name) => typeof name === "string" && validMoveNames.has(name));
           moveCheckboxes.forEach((cb) => {
-            cb.checked = saved.includes(cb.getAttribute("data-move"));
+            cb.checked = filtered.includes(cb.getAttribute("data-move"));
           });
+          if (filtered.length !== parsed.length) {
+            localStorage.setItem(STORAGE_MOVES, JSON.stringify(filtered));
+          }
         }
       }
     } catch (_) {}

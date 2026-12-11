@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2027b">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -563,29 +563,27 @@
           <div class="card moves-checklist-card">
             <div class="moves-checklist-head">
               <div>
-                <h3 class="card-title">Moves You Learned</h3>
-                <p class="card-lead">Tap moves as your crew practices them (saved on this device).</p>
+                <h3 class="card-title">Some Moves You Learned</h3>
+                <p class="card-lead">Every school covered a slightly different mix—use these core moves as building blocks for your routine.</p>
               </div>
-              <div class="progress-badge" id="moves-progress-text" aria-live="polite">0 / 12 learned</div>
+              <div class="progress-badge" id="moves-progress-text" aria-live="polite">0 / 10 checked</div>
             </div>
 
             <div class="progress-track" aria-hidden="true">
               <div class="progress-fill" id="moves-progress-bar"></div>
             </div>
 
-            <div class="moves-check-grid" id="moves-checklist" role="group" aria-label="12 workshop moves practice checklist">
-              <label class="move-check" for="move-0"><input type="checkbox" id="move-0" data-move="Two Step (front and back)"><span>Two Step (front and back)</span></label>
-              <label class="move-check" for="move-1"><input type="checkbox" id="move-1" data-move="Bart Simpson"><span>Bart Simpson</span></label>
-              <label class="move-check" for="move-2"><input type="checkbox" id="move-2" data-move="Smurf"><span>Smurf</span></label>
-              <label class="move-check" for="move-3"><input type="checkbox" id="move-3" data-move="Cross and Clap"><span>Cross and Clap</span></label>
-              <label class="move-check" for="move-4"><input type="checkbox" id="move-4" data-move="Cat Daddy"><span>Cat Daddy</span></label>
-              <label class="move-check" for="move-5"><input type="checkbox" id="move-5" data-move="Biz Markie"><span>Biz Markie</span></label>
-              <label class="move-check" for="move-6"><input type="checkbox" id="move-6" data-move="Party Machine"><span>Party Machine</span></label>
-              <label class="move-check" for="move-7"><input type="checkbox" id="move-7" data-move="Happy Feet"><span>Happy Feet</span></label>
-              <label class="move-check" for="move-8"><input type="checkbox" id="move-8" data-move="Salsa Step"><span>Salsa Step</span></label>
-              <label class="move-check" for="move-9"><input type="checkbox" id="move-9" data-move="Kick Outs"><span>Kick Outs</span></label>
-              <label class="move-check" for="move-10"><input type="checkbox" id="move-10" data-move="Janet Jackson"><span>Janet Jackson</span></label>
-              <label class="move-check" for="move-11"><input type="checkbox" id="move-11" data-move="Valdez"><span>Valdez</span></label>
+            <div class="moves-check-grid" id="moves-checklist" role="group" aria-label="Workshop moves practice checklist">
+              <label class="move-check" for="move-0"><input type="checkbox" id="move-0" data-move="Two-Step"><span>Two-Step</span></label>
+              <label class="move-check" for="move-1"><input type="checkbox" id="move-1" data-move="West Coast Two-Step"><span>West Coast Two-Step</span></label>
+              <label class="move-check" for="move-2"><input type="checkbox" id="move-2" data-move="ATL Stomp"><span>ATL Stomp</span></label>
+              <label class="move-check" for="move-3"><input type="checkbox" id="move-3" data-move="Fly Girl Step"><span>Fly Girl Step</span></label>
+              <label class="move-check" for="move-4"><input type="checkbox" id="move-4" data-move="Biz Markie"><span>Biz Markie</span></label>
+              <label class="move-check move-check-toprock" for="move-5"><input type="checkbox" id="move-5" data-move="Basic Top Rock / Front Cross"><span class="move-label-wrap"><span>Basic Top Rock / Front Cross</span><span class="toprock-mini-tag">2×8 Top Rock</span></span></label>
+              <label class="move-check move-check-toprock" for="move-6"><input type="checkbox" id="move-6" data-move="Salsa Step"><span class="move-label-wrap"><span>Salsa Step</span><span class="toprock-mini-tag">2×8 Top Rock</span></span></label>
+              <label class="move-check move-check-toprock" for="move-7"><input type="checkbox" id="move-7" data-move="Salsa Rock"><span class="move-label-wrap"><span>Salsa Rock</span><span class="toprock-mini-tag">2×8 Top Rock</span></span></label>
+              <label class="move-check" for="move-8"><input type="checkbox" id="move-8" data-move="Reject"><span>Reject</span></label>
+              <label class="move-check" for="move-9"><input type="checkbox" id="move-9" data-move="Bart Simpson"><span>Bart Simpson</span></label>
             </div>
 
             <div class="moves-checklist-foot">
@@ -938,6 +936,6 @@
   <!-- Polite live toast for copy / theme select feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2027b" defer></script>
 </body>
 </html>
